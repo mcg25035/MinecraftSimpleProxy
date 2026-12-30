@@ -105,7 +105,8 @@ function parseModernHandshake(data) {
  */
 function sanitizeDomain(domain) {
     let domain_ = domain
-      .split("\0")[0];
+      .split("\0")[0]   // Forge/FML suffix
+      .split("?")[0];   // 26.4+ query suffix: "host.?_o=origin%3A25565"
     if (domain_[domain_.length - 1] === '.') {
         domain_ = domain_.slice(0, -1);
     }
